@@ -69,3 +69,50 @@ input:focus-visible {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.editor {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+button {
+  padding: 8px 14px;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #aab3bb;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button[type='submit'] {
+  background: #17202a;
+  color: #fff;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.list {
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: grid;
+  gap: 6px;
+  padding: 12px 0;
+  border-top: 1px solid #d5dade;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: #b3261e;
+}
+
+.empty {
+  color: #5b6673;
+}
+

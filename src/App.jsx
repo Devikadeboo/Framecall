@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import ShootInfoForm from './components/ShootInfoForm'
+import SceneManager from './components/SceneManager'
 import CallSheet from './components/CallSheet'
 
 function App() {
   const [shoot, setShoot] = useState({ date: '', location: '', callTime: '' })
+  const [scenes, setScenes] = useState([])
 
   return (
     <main className="app">
@@ -13,8 +15,11 @@ function App() {
       </header>
 
       <div className="layout">
-        <ShootInfoForm shoot={shoot} onChange={setShoot} />
-        <CallSheet shoot={shoot} />
+        <div className="editor">
+          <ShootInfoForm shoot={shoot} onChange={setShoot} />
+          <SceneManager scenes={scenes} onChange={setScenes} />
+        </div>
+        <CallSheet shoot={shoot} scenes={scenes} />
       </div>
     </main>
   )
