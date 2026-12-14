@@ -1,13 +1,11 @@
-import { useState } from 'react'
 import ShootInfoForm from './components/ShootInfoForm'
 import SceneManager from './components/SceneManager'
 import CastManager from './components/CastManager'
 import CallSheet from './components/CallSheet'
+import { useCallSheet } from './hooks/useCallSheet'
 
 function App() {
-  const [shoot, setShoot] = useState({ date: '', location: '', callTime: '' })
-  const [scenes, setScenes] = useState([])
-  const [cast, setCast] = useState([])
+  const { shoot, scenes, cast, setShoot, setScenes, setCast } = useCallSheet()
 
   return (
     <main className="app">
@@ -29,4 +27,5 @@ function App() {
 }
 
 export default App
+
 
