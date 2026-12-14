@@ -1,7 +1,7 @@
 import { formatDate, formatTime } from '../utils/formatters'
 import { sortByTime } from '../utils/sortByTime'
 
-function CallSheet({ shoot, scenes }) {
+function CallSheet({ shoot, scenes, cast }) {
   return (
     <section className="panel sheet">
       <h2>Call sheet</h2>
@@ -23,8 +23,23 @@ function CallSheet({ shoot, scenes }) {
           ))}
         </ul>
       )}
+
+      <h3>Cast calls</h3>
+      {cast.length === 0 ? (
+        <p className="empty">No cast listed.</p>
+      ) : (
+        <ul className="list">
+          {sortByTime(cast, 'callTime').map((member) => (
+            <li key={member.id}>
+              <strong>{formatTime(member.callTime)}, {member.actor}</strong>
+              <span>as {member.character}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   )
 }
 
 export default CallSheet
+
