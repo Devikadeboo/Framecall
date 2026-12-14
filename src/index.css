@@ -14,3 +14,58 @@ body {
   margin: 0 auto;
   padding: 24px 16px;
 }
+
+.layout {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+.panel {
+  min-width: 0;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #d5dade;
+  border-radius: 10px;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  border: 1px solid #aab3bb;
+  border-radius: 6px;
+}
+
+input:focus-visible {
+  outline: 3px solid #f2b233;
+}
+
+.sheet {
+  border-top: 8px solid #f2b233;
+  overflow-wrap: anywhere;
+}
+
+.call-time {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+}
+
+@media (min-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
