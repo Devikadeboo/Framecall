@@ -1,18 +1,23 @@
 import CallSheet from './CallSheet'
+import PrintButton from './PrintButton'
 
 function SharedView({ shared }) {
   return (
     <main className="app">
-      <header>
+      <header className="no-print">
         <h1>FRAMECALL</h1>
-        <a href={window.location.pathname}>Open my own call sheet</a>
+        <p><a href={window.location.pathname}>Open my own call sheet</a></p>
       </header>
-      <br />
 
       {shared.error ? (
         <p className="error">This share link is incomplete or damaged. Ask for a new one.</p>
       ) : (
-        <CallSheet {...shared.data} />
+        <div className="editor">
+          <div className="no-print">
+            <PrintButton />
+          </div>
+          <CallSheet {...shared.data} />
+        </div>
       )}
     </main>
   )

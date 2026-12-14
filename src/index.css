@@ -116,3 +116,42 @@ button[type='submit'] {
   color: #5b6673;
 }
 
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .app {
+    max-width: none;
+    padding: 0;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .sheet {
+    border: 0;
+    border-top: 8px solid #f2b233;
+    border-radius: 0;
+    padding: 12px 0;
+  }
+
+  h3 {
+    break-after: avoid;
+  }
+
+  .list li {
+    break-inside: avoid;
+  }
+}
+
