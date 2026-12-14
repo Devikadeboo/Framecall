@@ -1,31 +1,23 @@
-import ShootInfoForm from './components/ShootInfoForm'
-import SceneManager from './components/SceneManager'
-import CastManager from './components/CastManager'
-import CallSheet from './components/CallSheet'
-import { useCallSheet } from './hooks/useCallSheet'
+import { useEffect, useState } from 'react'
+import Editor from './components/Editor'
+import SharedView from './components/SharedView'
+import { readShareLink } from './utils/shareLink'
 
 function App() {
-  const { shoot, scenes, cast, setShoot, setScenes, setCast } = useCallSheet()
+  const [hash, setHash] = useState(window.location.hash)
 
-  return (
-    <main className="app">
-      <header>
-        <h1>FRAMECALL</h1>
-        <p>Plan your shoot day and share the call sheet.</p>
-      </header>
+  useEffect(() => {
+    const handleHashChange = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
 
-      <div className="layout">
-        <div className="editor">
-          <ShootInfoForm shoot={shoot} onChange={setShoot} />
-          <SceneManager scenes={scenes} onChange={setScenes} />
-          <CastManager cast={cast} onChange={setCast} />
-        </div>
-        <CallSheet shoot={shoot} scenes={scenes} cast={cast} />
-      </div>
-    </main>
-  )
+  const shared = readShareLink(hash)
+
+  return shared ? <SharedView shared={shared} /> : <Editor />
 }
 
 export default App
+
 
 
