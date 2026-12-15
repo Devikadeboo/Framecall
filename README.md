@@ -1,16 +1,49 @@
-# React + Vite
+# FRAMECALL
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple call sheet builder for film production teams. Enter the shoot details, scenes and cast, and FRAMECALL builds a clean call sheet that you can share as a link or print.
 
-Currently, two official plugins are available:
+**Live demo:** https://framecall-red.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Shoot day details: date, location and general call time
+- Scenes: add, edit and delete, sorted automatically by shooting time
+- Cast: add, edit and delete, sorted automatically by call time
+- Generated call sheet that works on phones, tablets and desktops
+- Saved in the browser (localStorage), so a refresh keeps your data
+- Shareable public link: the data is encoded in the URL, so no login or backend is needed
+- Print or save as PDF, with forms and buttons hidden
+- Sample data loader and Clear all
+- Form validation, duplicate checks and empty states
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- React and Vite
+- JavaScript and plain CSS
+- Browser localStorage
+- URL hash encoding for sharing
+- Git, GitHub and Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+No backend, database, login or extra libraries.
+
+## Run locally
+
+```bash
+git clone https://github.com/Devikadeboo/Framecall.git
+cd Framecall
+npm install
+npm run dev
+```
+
+## How it works
+
+- **State:** one object holds the shoot details, scenes and cast. It lives in a custom hook, `useCallSheet`, which also loads and saves it in localStorage.
+- **Sorting:** times are stored as 24-hour "HH:MM" text, so sorting them as text gives chronological order. Lists are sorted when displayed, not when stored.
+- **Sharing:** the call sheet is converted to JSON, encoded as UTF-8 and Base64, and placed in the URL after `#sheet=`. A shared link opens a read-only view and never overwrites the viewer's saved data.
+
+## Product decisions
+
+- A share link is a snapshot, so a new link is needed after changes.
+- Share links are not encrypted, so anyone with the link can read the call sheet.
+- The same actor can play more than one character, so only an identical actor and character pair is blocked.
+- An actor's call time can be earlier or later than the general call.
