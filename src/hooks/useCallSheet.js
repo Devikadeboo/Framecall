@@ -34,3 +34,15 @@ export function useCallSheet() {
     setCast: (cast) => update('cast', cast),
   }
 }
+  const [version, setVersion] = useState(0)
+
+  function replaceAll(data, question) {
+    const hasData = scenes.length || cast.length || Object.values(shoot).some(Boolean)
+    if (hasData && !window.confirm(question)) return
+
+    setShoot(data.shoot)
+    setScenes(data.scenes)
+    setCast(data.cast)
+    setVersion(version + 1)
+  }
+  
